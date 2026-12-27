@@ -1,0 +1,157 @@
+{
+  "generated_at_utc": "2026-12-26T13:20:38.904900+00:00",
+  "source_csv": "data\\raw\\combined.csv",
+  "baseline_train_csv": "data\\raw\\healthy_train.csv",
+  "mode": "simulator",
+  "overall_status": "CRITICAL",
+  "telemetry_summary": {
+    "total_frames": 1803,
+    "decoded_ok_frames": 1776,
+    "decode_ok_pct": 98.5,
+    "bus_errors": {
+      "NO_DATA": 24,
+      "UNABLE_TO_CONNECT": 3
+    },
+    "duration_s": 599.68,
+    "windowed_samples": 1794,
+    "hybrid_anomaly_ratio": 0.7854
+  },
+  "active_dtcs": [
+    {
+      "code": "P0128",
+      "subsystem": "Cooling",
+      "severity": "medium",
+      "description": "Coolant thermostat below regulating temperature"
+    },
+    {
+      "code": "P0171",
+      "subsystem": "Fuel Trim",
+      "severity": "high",
+      "description": "System too lean on Bank 1 (vacuum leak, MAF drift, or fuel delivery)"
+    },
+    {
+      "code": "P0562",
+      "subsystem": "Electrical",
+      "severity": "high",
+      "description": "System voltage low (alternator output, belt, or battery sag)"
+    }
+  ],
+  "rule_findings": [
+    {
+      "rule_id": "LEAN_FUEL_TRIM",
+      "subsystem": "Fuel Trim",
+      "severity": "high",
+      "message": "Combined STFT+LTFT exceeded lean threshold",
+      "first_timestamp_s": 229.85,
+      "last_timestamp_s": 599.68,
+      "trigger_count": 1110,
+      "peak_value": 24.844
+    },
+    {
+      "rule_id": "COOLING_WARMUP_LAG",
+      "subsystem": "Cooling",
+      "severity": "medium",
+      "message": "Coolant remained below operating temperature after warm-up window",
+      "first_timestamp_s": 210.15,
+      "last_timestamp_s": 599.68,
+      "trigger_count": 1170,
+      "peak_value": 38.0
+    },
+    {
+      "rule_id": "VOLTAGE_SAG",
+      "subsystem": "Electrical",
+      "severity": "high",
+      "message": "Control module voltage dropped below charging threshold",
+      "first_timestamp_s": 344.1,
+      "last_timestamp_s": 599.68,
+      "trigger_count": 769,
+      "peak_value": 11.316
+    },
+    {
+      "rule_id": "IDLE_RPM_INSTABILITY",
+      "subsystem": "Idle Control",
+      "severity": "low",
+      "message": "Idle RPM variance exceeded stability threshold",
+      "first_timestamp_s": 482.61,
+      "last_timestamp_s": 491.19,
+      "trigger_count": 27,
+      "peak_value": 78.089
+    }
+  ],
+  "top_anomaly_windows": [
+    {
+      "timestamp_s": 482.98,
+      "phase": "hot_idle",
+      "anomaly_score": 0.0973,
+      "total_fuel_trim_pct": 23.02,
+      "coolant_c": 38.0,
+      "voltage_v": 11.7,
+      "rpm": 1395.6
+    },
+    {
+      "timestamp_s": 483.34,
+      "phase": "hot_idle",
+      "anomaly_score": 0.0972,
+      "total_fuel_trim_pct": 23.07,
+      "coolant_c": 38.0,
+      "voltage_v": 11.68,
+      "rpm": 1355.1
+    },
+    {
+      "timestamp_s": 483.67,
+      "phase": "hot_idle",
+      "anomaly_score": 0.0969,
+      "total_fuel_trim_pct": 23.13,
+      "coolant_c": 38.0,
+      "voltage_v": 11.67,
+      "rpm": 1314.6
+    },
+    {
+      "timestamp_s": 484.0,
+      "phase": "hot_idle",
+      "anomaly_score": 0.0958,
+      "total_fuel_trim_pct": 23.2,
+      "coolant_c": 38.0,
+      "voltage_v": 11.66,
+      "rpm": 1274.1
+    },
+    {
+      "timestamp_s": 484.38,
+      "phase": "hot_idle",
+      "anomaly_score": 0.0928,
+      "total_fuel_trim_pct": 23.28,
+      "coolant_c": 38.0,
+      "voltage_v": 11.64,
+      "rpm": 1233.7
+    }
+  ],
+  "evaluation": {
+    "ml_only": {
+      "samples": 1794,
+      "positive_samples": 1794,
+      "precision": 1.0,
+      "recall": 0.6093,
+      "f1": 0.7572,
+      "roc_auc": null,
+      "false_positive_rate": 0.0
+    },
+    "rules_only": {
+      "samples": 1794,
+      "positive_samples": 1794,
+      "precision": 1.0,
+      "recall": 0.6522,
+      "f1": 0.7895,
+      "roc_auc": null,
+      "false_positive_rate": 0.0
+    },
+    "hybrid_union": {
+      "samples": 1794,
+      "positive_samples": 1794,
+      "precision": 1.0,
+      "recall": 0.7854,
+      "f1": 0.8798,
+      "roc_auc": null,
+      "false_positive_rate": 0.0
+    }
+  }
+}

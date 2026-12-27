@@ -1,0 +1,31 @@
+# Android build outputs and local IDE files
+android/.gradle/
+android/.idea/
+android/.kotlin/
+android/build/
+android/app/build/
+android/app/release/
+android/local.properties
+android/captures/
+android/*.iml
+android/app/*.iml
+*.apk
+*.aab
+*.ap_
+*.dex
+*.jks
+*.keystore
+
+# Python virtual environment and caches
+engine/.venv/
+engine/.pytest_cache/
+engine/.benchmarks/
+engine/src/*.egg-info/
+**/__pycache__/
+*.py[cod]
+
+# Generated local logs and temp files
+*.log
+.DS_Store
+Thumbs.db
+.env

@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/btnModeAi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AI" android:textSize="11sp" />
+            <Button android:id="@+id/btnModeUpgrades" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Upgrades" android:textSize="11sp" />
+            <Button android:id="@+id/btnModeRepairs" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Repairs" android:textSize="11sp" />
+            <Button android:id="@+id/btnModeSync" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Cloud CSV" android:textSize="11sp" />
+            <Button android:id="@+id/btnModeSettings" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Settings" android:textSize="11sp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/panelAi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="AI MECHANIC (LIVE API + OFFLINE)"
+                        android:textColor="@color/accent_blue"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvAiSourceBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill"
+                        android:paddingStart="7dp"
+                        android:paddingTop="2dp"
+                        android:paddingEnd="7dp"
+                        android:paddingBottom="2dp"
+                        android:text="OFFLINE"
+                        android:textColor="@color/accent_blue"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="AI API SETUP (CHOOSE PRESET + PASTE KEY)"
+                    android:textColor="@color/text_muted"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <Button android:id="@+id/btnPresetGemini" android:layout_width="wrap_content" android:layout_height="34dp" android:text="Gemini" android:textSize="11sp" />
+                        <Button android:id="@+id/btnPresetGroq" android:layout_width="wrap_content" android:layout_height="34dp" android:layout_marginStart="4dp" android:text="Groq" android:textSize="11sp" />
+                        <Button android:id="@+id/btnPresetOpenAi" android:layout_width="wrap_content" android:layout_height="34dp" android:layout_marginStart="4dp" android:text="OpenAI" android:textSize="11sp" />
+                        <Button android:id="@+id/btnPresetOpenRouter" android:layout_width="wrap_content" android:layout_height="34dp" android:layout_marginStart="4dp" android:text="OpenRouter" android:textSize="11sp" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <EditText android:id="@+id/etAiPanelUrl" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Endpoint URL (auto-filled by preset)" android:textColor="@color/text_primary" android:textColorHint="@color/text_muted" android:textSize="11sp" />
+                <EditText android:id="@+id/etAiPanelModel" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Model (e.g., gemini-2.0-flash)" android:textColor="@color/text_primary" android:textColorHint="@color/text_muted" android:textSize="11sp" />
+                <EditText android:id="@+id/etAiPanelKey" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Paste API Key here" android:inputType="textPassword" android:textColor="@color/text_primary" android:textColorHint="@color/text_muted" android:textSize="12sp" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnSaveAiApi" android:layout_width="0dp" android:layout_height="36dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:text="Save API Key" android:textSize="11sp" />
+                    <Button android:id="@+id/btnTestAiApi" android:layout_width="0dp" android:layout_height="36dp" android:layout_marginStart="4dp" android:layout_weight="1" android:text="Test API" android:textSize="11sp" />
+                </LinearLayout>
+                <TextView android:id="@+id/tvAiApiStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="@color/text_muted" android:textSize="10sp" />
+
+                <Button
+                    android:id="@+id/btnAskAiFullReport"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="10dp"
+                    android:text="Ask AI: Full Car Report &amp; Action Plan"
+                    android:textSize="12sp" />
+
+                <EditText android:id="@+id/etAiQuestion" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:hint="Ask ANYTHING (car, tuning, DTCs, or any prompt)..." android:textColor="@color/text_primary" android:textColorHint="@color/text_muted" android:textSize="13sp" />
+                <Button android:id="@+id/btnAskAi" android:layout_width="match_parent" android:layout_height="40dp" android:text="Ask AI" android:textSize="12sp" />
+                <LinearLayout android:id="@+id/aiQuickPrompts" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="vertical" />
+                <TextView android:id="@+id/tvAiAnswer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:lineSpacingExtra="2dp" android:text="Tap 'Ask AI: Full Car Report' or enter any prompt above." android:textColor="@color/text_primary" android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/panelUpgrades"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView android:id="@+id/tvUpgradeBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card" android:lineSpacingExtra="3dp" android:padding="12dp" android:textColor="@color/text_primary" android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/panelRepairs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="12dp"
+                android:visibility="gone">
+
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ADD REPAIR / MODIFICATION RECORD" android:textColor="@color/accent_blue" android:textSize="11sp" android:textStyle="bold" />
+                <EditText android:id="@+id/etRepairTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="e.g., Air filter replacement" android:textColor="@color/text_primary" android:textColorHint="@color/text_muted" android:textSize="13sp" />
+                <EditText android:id="@+id/etRepairCost" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Cost in ₹" android:inputType="numberDecimal" android:textColor="@color/text_primary" android:textColorHint="@color/text_muted" android:textSize="13sp" />
+                <EditText android:id="@+id/etRepairNotes" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Notes / odometer" android:textColor="@color/text_primary" android:textColorHint="@color/text_muted" android:textSize="13sp" />
+                <Button android:id="@+id/btnAddRepair" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Save Record" android:textSize="12sp" />
+                <TextView android:id="@+id/tvRepairList" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:lineSpacingExtra="3dp" android:text="No repair records yet." android:textColor="@color/text_primary" android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/panelSync"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="12dp"
+                android:visibility="gone">
+
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="LOCAL EXPORT &amp; SHARE" android:textColor="@color/accent_blue" android:textSize="11sp" android:textStyle="bold" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
+                    <Button android:id="@+id/btnSyncSaveCsv" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:layout_weight="1" android:text="Save CSV" android:textSize="11sp" />
+                    <Button android:id="@+id/btnSyncSaveJson" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_weight="1" android:text="Save JSON" android:textSize="11sp" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnSyncSaveRaw" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:layout_weight="1" android:text="Save Raw Log" android:textSize="11sp" />
+                    <Button android:id="@+id/btnSyncShare" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_weight="1" android:text="Share Last" android:textSize="11sp" />
+                </LinearLayout>
+
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="REMOTE CSV UPLOAD / DOWNLOAD" android:textColor="@color/accent_blue" android:textSize="11sp" android:textStyle="bold" />
+                <EditText android:id="@+id/etSyncUploadUrl" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Upload URL (https://.../upload)" android:textColor="@color/text_primary" android:textColorHint="@color/text_muted" android:textSize="12sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnSyncUploadPost" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:layout_weight="1" android:text="Upload (POST)" android:textSize="11sp" />
+                    <Button android:id="@+id/btnSyncUploadPut" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_weight="1" android:text="Upload (PUT)" android:textSize="11sp" />
+                </LinearLayout>
+
+                <EditText android:id="@+id/etSyncDownloadUrl" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="Download CSV URL (https://.../trip.csv)" android:textColor="@color/text_primary" android:textColorHint="@color/text_muted" android:textSize="12sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnSyncDownload" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:layout_weight="1" android:text="Download CSV" android:textSize="11sp" />
+                    <Button android:id="@+id/btnSyncDownloadReplay" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_weight="1" android:text="Get &amp; Replay" android:textSize="11sp" />
+                </LinearLayout>
+
+                <TextView android:id="@+id/tvSyncStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Files save to Downloads/ObdDiagnostics/." android:textColor="@color/text_muted" android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/panelSettings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="12dp"
+                android:visibility="gone">
+
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="VEHICLE PROFILE (OPTIONAL OVERRIDE)" android:textColor="@color/accent_blue" android:textSize="11sp" android:textStyle="bold" />
+                <EditText android:id="@+id/etSetMake" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Make (auto-detected if blank)" android:textColor="@color/text_primary" android:textColorHint="@color/text_muted" android:textSize="13sp" />
+                <EditText android:id="@+id/etSetModel" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Model" android:textColor="@color/text_primary" android:textColorHint="@color/text_muted" android:textSize="13sp" />
+                <EditText android:id="@+id/etSetYear" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Year" android:inputType="number" android:textColor="@color/text_primary" android:textColorHint="@color/text_muted" android:textSize="13sp" />
+                <EditText android:id="@+id/etSetTrans" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Transmission (MT / AT / AMT / CVT / DCT)" android:textColor="@color/text_primary" android:textColorHint="@color/text_muted" android:textSize="13sp" />
+                <EditText android:id="@+id/etSetCap" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Engine capacity (e.g., 1.2L)" android:textColor="@color/text_primary" android:textColorHint="@color/text_muted" android:textSize="13sp" />
+                <Button android:id="@+id/btnSaveVehicle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Save Vehicle Profile" android:textSize="12sp" />
+
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="REMOTE SYNC, AI &amp; PRIVACY" android:textColor="@color/accent_blue" android:textSize="11sp" android:textStyle="bold" />
+                <EditText android:id="@+id/etSetToken" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Bearer Auth Token (optional)" android:textColor="@color/text_primary" android:textColorHint="@color/text_muted" android:textSize="12sp" />
+                <EditText android:id="@+id/etSetAiUrl" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="OpenAI-compatible AI URL (optional)" android:textColor="@color/text_primary" android:textColorHint="@color/text_muted" android:textSize="12sp" />
+                <EditText android:id="@+id/etSetAiKey" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="AI API Key (optional)" android:textColor="@color/text_primary" android:textColorHint="@color/text_muted" android:textSize="12sp" />
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switchRedactVin" android:layout_width="match_parent" android:layout_height="wrap_content" android:checked="true" android:text="Redact VIN in exported logs/JSON" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <Button android:id="@+id/btnSaveRemote" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Save Sync &amp; Privacy Settings" android:textSize="12sp" />
+
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="COCKPIT PREFERENCES" android:textColor="@color/accent_blue" android:textSize="11sp" android:textStyle="bold" />
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switchKeepScreenOn" android:layout_width="match_parent" android:layout_height="wrap_content" android:checked="true" android:text="Keep screen awake while live" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switchUseMph" android:layout_width="match_parent" android:layout_height="wrap_content" android:checked="false" android:text="Display speed in mph (default km/h)" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switchHapticAlerts" android:layout_width="match_parent" android:layout_height="wrap_content" android:checked="true" android:text="Haptic pulse on critical alerts" android:textColor="@color/text_primary" android:textSize="12sp" />
+                <EditText android:id="@+id/etSetShiftRpm" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Shift-light target RPM (e.g., 4500)" android:inputType="number" android:textColor="@color/text_primary" android:textColorHint="@color/text_muted" android:textSize="12sp" />
+                <Button android:id="@+id/btnSavePrefs" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Save Cockpit Preferences" android:textSize="12sp" />
+
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="CLOUD AI SYNC (GUEST MODE)" android:textColor="@color/accent_blue" android:textSize="11sp" android:textStyle="bold" />
+                <EditText android:id="@+id/etCloudApiUrl" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="http://10.0.2.2:8000" android:textColor="@color/text_primary" android:textColorHint="@color/text_muted" android:textSize="12sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnCloudSyncMl" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:layout_weight="1" android:text="Sync to ML API" android:textSize="11sp" />
+                    <Button android:id="@+id/btnCloudRefreshThresholds" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_weight="1" android:text="Refresh Thresholds" android:textSize="11sp" />
+                </LinearLayout>
+                <TextView android:id="@+id/tvCloudSyncStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Offline — using local edge rules" android:textColor="@color/text_muted" android:textSize="11sp" />
+
+                <TextView android:id="@+id/tvSettingsStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/text_muted" android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
